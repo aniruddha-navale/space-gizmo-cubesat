@@ -4,13 +4,15 @@ Gizmo is a 1U CubeSat ground demonstrator with closed-loop attitude control. It 
 
 It was built by a team of two in the CubeSat Lab course of the Interdisciplinary Space Master, University of Luxembourg. It is a lab demonstrator, not flight hardware.
 
-![Printed parts and electronics ready for integration](photos/01_parts_ready_for_integration.jpg)
+| Finished | Inside, powered on | Reaction wheel |
+| --- | --- | --- |
+| ![Finished Gizmo with the cover closed](photos/16_finished_usb_side.jpg) | ![Inside view, powered on](photos/14_inside_powered_on.jpg) | ![Flywheel with the cover open](photos/15_flywheel_cover_open.jpg) |
 
 ## What it does
 
 | Objective | How | Result |
 | --- | --- | --- |
-| Sense | BNO055 IMU over I2C | Heading, roll, pitch and temperature measured on board |
+| Sense | BNO055 IMU over I2C | Heading, roll and pitch measured on board. Temperature works, but many readings are false (see [results](results)) |
 | Control | Discrete PID controller driving a reaction wheel | Turns to a commanded heading and holds it |
 | Communicate | UDP commands over WiFi | Steered from a laptop with `sendTarget(angle)` |
 
@@ -59,6 +61,7 @@ The design report checks the main 1U size, rail, mass and centre of mass limits 
 | --- | --- |
 | The box stopped 15° short of the target with P = 0.01, because 15% PWM could not beat motor friction | Raised P to 0.03 |
 | Angles jumped between -2000 and +2000 | Wrong I2C byte order, set to little endian |
+| Everything had to fit inside 1U | Mounted parts on both sides of the plates, with the H-bridge under the Raspberry Pi |
 | Heading was wrong when the IMU was mounted at an angle | Mounted it flat |
 | The motor magnet disturbs the compass | Moved the IMU away from the motor |
 | Motor current spikes could reset the Pi | Separate power supplies |
@@ -68,7 +71,7 @@ The design report checks the main 1U size, rail, mass and centre of mass limits 
 - The model runs on the laptop and drives the Pi's pins over WiFi ("Run with IO"). The next step is to deploy it on the Pi.
 - Control is about one axis, tested on the ground with friction.
 - Results were observed on the live displays. Settling time and accuracy were not logged, and the heading curve in the slides is a sketch.
-- The I2C bus sometimes returns a false reading. Slowing it to 50 kHz is the planned fix.
+- Seven of ten logged temperature readings were false, most likely because of a known I2C problem between the BNO055 and the Raspberry Pi. The published fix is to slow the bus to 25 kHz or less. We have not tested it on Gizmo yet. Details: [results](results).
 
 ## Run it
 
@@ -85,6 +88,7 @@ The saved model has later PID gains (P = 0.04, I = 0.0002, D = 0.004) than the s
 | [`structure/`](structure) | Python generator, STL files, renders, design report |
 | [`printing/`](printing) | Slicer projects (3MF) and printer files (G-code) |
 | [`control/`](control) | Simulink model and ground station script |
-| [`photos/`](photos) | Build photos |
-| [`presentations/`](presentations) | Midterm and final slides, PowerPoint and PDF |
+| [`results/`](results) | Temperature log, controller gain graph and what they show |
+| [`photos/`](photos) | Photos of the build and the finished CubeSat |
+| [`presentations/`](presentations) | Midterm and final slides. The final PDF is the submitted version, and the final PowerPoint is an earlier one |
 | [`docs/`](docs) | Assembly guide |

@@ -20,7 +20,23 @@ Seven parts go inside the 1U box; the breadboard, DHT11 and desk peripherals sta
 
 The power module stays because the motor has run at 5V; a small hobby motor can overheat on 9V direct.
 
-## Stack layout
+## Final layout (as built)
+
+The finished Gizmo uses this layout. It differs from the first plan below: the wheel is at the top, and the H-bridge and power module are mounted on the plates instead of the side walls.
+
+| Level, from the top | What is there |
+| --- | --- |
+| Cover | Top plate, screwed on |
+| Partition plate (white) | Motor and flywheel |
+| Second plate (black) | BNO055 and power module, mounted underneath |
+| First plate (white) | Raspberry Pi 4B on top, H-bridge underneath |
+| Bottom | Power bank and 9 V battery |
+
+Build the plates into one stack on the M3 rods outside the frame, then slide the stack in above the batteries and close the cover.
+
+![Plates stacked on the M3 rods](../photos/13_plate_stack.jpg)
+
+## Stack layout (first plan)
 
 The wheel sits mid-stack near the centre of mass, the usual place for a CubeSat's attitude control unit, with power at the bottom and the computer on top.
 
@@ -61,6 +77,8 @@ Open questions before packing:
 - [ ] Confirm the red wire from the Pi to the power module sits on a GND pin, not 3.3V or 5V.
 
 ## Assembly steps
+
+These steps follow the first plan. For the final build, use the same checks with the layout shown under "Final layout (as built)".
 
 Build from the bottom up, with the power bank unplugged and the power module switched off, and check each level before the next.
 
@@ -107,7 +125,7 @@ Every fix below was needed at least once during the build.
 | Angles stuck at 0 | Sensor never left config mode | Constant 12 in the Subsystem must be uint8; `i2cget -y 1 0x28 0x3D` should show 0x0c |
 | Angles jump between −2000 and +2000 | Wrong byte order | I2C Read block: LittleEndian |
 | Roll or pitch far from 0 | Sensor not mounted flat | Mount flat, chip side up |
-| Temperature flickers to −105 | BNO055 clock stretching at 100 kHz I2C | Optional: add `dtparam=i2c_arm_baudrate=50000` to /boot/firmware/config.txt, reboot |
+| Temperature shows −96 or −105 | Most likely BNO055 clock stretching at 100 kHz I2C, see [results](../results) | Not tested on Gizmo yet: add `dtparam=i2c_arm_baudrate=25000` to /boot/firmware/config.txt and reboot. If errors remain, try 10000 |
 | Box turns away from target, wheel speeds up | Controller sign reversed | `set_param('motor/PID','P','-0.03')` |
 | Error stays at about 15° | Gain too weak to beat motor friction | Raise P (0.03 worked) |
 | Wheel only spins one way | M1 not wired to pin 7 | Connect Pi pin 7 → H-bridge M1 |

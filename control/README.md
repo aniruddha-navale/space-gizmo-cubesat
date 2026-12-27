@@ -11,6 +11,10 @@
 
 **Debugging example.** With the wrong I2C byte order the angles jumped between about -2000 and +2000. Setting the read block to little endian fixed it.
 
-![Scope with wrong byte order](scope_wrong_byte_order.png)
+| Before | After |
+| --- | --- |
+| ![Scope with wrong byte order](scope_wrong_byte_order.png) | ![Scope and display after the fix](scope_after_byte_order_fix.png) |
+
+In the second picture the scope is zoomed in, so the lines leave the view. The yellow display shows the angles: heading 343°, roll 19.5°, pitch -35.9°.
 
 The screenshots are from the build, so small details differ from the saved model.
