@@ -79,7 +79,7 @@ The design report checks the main 1U size, rail, mass and centre of mass limits 
 2. Open `control/motor.slx` in MATLAB (saved in R2026b, needs Simulink and the Raspberry Pi hardware support package). Set your Pi's address in the hardware settings, then choose **Hardware > Run with IO**.
 3. Set the same address in `control/gizmo_groundstation.m`, run it, and type `sendTarget(90)`. The sender uses PowerShell, so it needs Windows.
 
-The saved model has later PID gains (P = 0.04, I = 0.0002, D = 0.004) than the slides, which describe the P = 0.03 test.
+The saved model has the PID gains used in the finished CubeSat: P = 0.04, I = 0.0002, D = 0.004. The slides describe the earlier test with P = 0.03 only.
 
 ## Folders
 
